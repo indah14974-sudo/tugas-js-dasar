@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Array - Deret Fibonacci</title>
+</head>
+<body>
+<h2>Array - Deret Fibonacci</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+function fibonacci(n) {
+    const deret = [];
+    for (let i = 0; i < n; i++) {
+        if (i === 0) {
+            deret.push(0);
+        } else if (i === 1) {
+            deret.push(1);
+        } else {
+            deret.push(deret[i - 1] + deret[i - 2]);
+        }
+    }
+    tampil("Deret Fibonacci (" + n + " suku): " + deret.join(", "));
+}
+
+const n = Number(prompt("Masukkan jumlah suku:", "10"));
+fibonacci(n);
+</script>
+</body>
+</html>

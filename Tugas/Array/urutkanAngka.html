@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Array - Mengurutkan Angka</title>
+</head>
+<body>
+<h2>Array - Mengurutkan Angka</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+function urutkan(data) {
+    const salinan = [...data];             // salin dulu supaya array asli tidak berubah
+    salinan.sort(function (a, b) {
+        return a - b;                      // kecil ke besar
+    });
+    return salinan;
+}
+
+const angka = [80, 50, 90, 30, 70];
+tampil("Sebelum: " + angka.join(", "));
+tampil("Sesudah: " + urutkan(angka).join(", "));
+</script>
+</body>
+</html>

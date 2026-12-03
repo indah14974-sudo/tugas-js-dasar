@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Percabangan - Kalkulator</title>
+</head>
+<body>
+<h2>Percabangan - Kalkulator</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+const a = Number(prompt("Masukkan bilangan pertama:"));
+const operator = prompt("Masukkan operator (+, -, *, /, %):");
+const b = Number(prompt("Masukkan bilangan kedua:"));
+let hasil;
+
+if (operator === "+") {
+    hasil = a + b;
+} else if (operator === "-") {
+    hasil = a - b;
+} else if (operator === "*") {
+    hasil = a * b;
+} else if (operator === "/") {
+    hasil = (b === 0) ? "Tidak bisa dibagi dengan 0" : a / b;
+} else if (operator === "%") {
+    hasil = (b === 0) ? "Tidak bisa dibagi dengan 0" : a % b;
+} else {
+    hasil = "Operator tidak dikenal!";
+}
+
+tampil(a + " " + operator + " " + b + " = " + hasil);
+</script>
+</body>
+</html>

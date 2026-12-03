@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengulangan - Soal Dasar</title>
+</head>
+<body>
+<h2>Pengulangan - Soal Dasar</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+// 1. Mencetak 1 sampai n
+function soal1() {
+    const n = Number(prompt("Masukkan nilai n:"));
+    let i = 1;
+    while (i <= n) {
+        tampil(i);
+        i++;
+    }
+}
+
+// 2. Mencetak bilangan positif dari batas awal sampai batas akhir
+function soal2() {
+    const awal = Number(prompt("Masukkan batas awal:"));
+    const akhir = Number(prompt("Masukkan batas akhir:"));
+    let i = awal;
+    while (i <= akhir) {
+        if (i > 0) {
+            tampil(i);
+        }
+        i++;
+    }
+}
+
+// 3. Bilangan ganjil dalam rentang
+function soal3() {
+    const awal = Number(prompt("Masukkan batas awal:"));
+    const akhir = Number(prompt("Masukkan batas akhir:"));
+    let i = awal;
+    while (i <= akhir) {
+        if (i % 2 !== 0) {
+            tampil(i);
+        }
+        i++;
+    }
+}
+
+// 4. Kelipatan 5 dalam rentang
+function soal4() {
+    const awal = Number(prompt("Masukkan batas awal:"));
+    const akhir = Number(prompt("Masukkan batas akhir:"));
+    let i = awal;
+    while (i <= akhir) {
+        if (i % 5 === 0) {
+            tampil(i);
+        }
+        i++;
+    }
+}
+
+let pilih = prompt("SOAL DASAR\nPilih nomor soal (1-4):");
+switch (pilih) {
+    case "1": soal1(); break;
+    case "2": soal2(); break;
+    case "3": soal3(); break;
+    case "4": soal4(); break;
+    default: alert("Nomor soal tidak tersedia!");
+}
+</script>
+</body>
+</html>

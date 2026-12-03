@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Array - Angka Terbesar</title>
+</head>
+<body>
+<h2>Array - Angka Terbesar</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+function terbesar(data) {
+    let max = data[0];
+    for (let i = 1; i < data.length; i++) {
+        if (data[i] > max) {
+            max = data[i];
+        }
+    }
+    return max;
+}
+
+const angka = [80, 50, 90, 30, 70];
+tampil("Data: " + angka.join(", "));
+tampil("Angka terbesar: " + terbesar(angka));
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Function - Kalkulator</title>
+</head>
+<body>
+<h2>Function - Kalkulator</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+function tambah(a, b) {
+    return a + b;
+}
+
+function kurang(a, b) {
+    return a - b;
+}
+
+// function expression
+const kali = function (a, b) {
+    return a * b;
+};
+
+// arrow function
+const bagi = (a, b) => {
+    if (b === 0) {
+        return "Tidak bisa dibagi dengan 0";
+    }
+    return a / b;
+};
+
+function hitung(a, operator, b) {
+    switch (operator) {
+        case "+": return tambah(a, b);
+        case "-": return kurang(a, b);
+        case "*": return kali(a, b);
+        case "/": return bagi(a, b);
+        default: return "Operator tidak dikenal!";
+    }
+}
+
+const angka1 = Number(prompt("Masukkan bilangan pertama:"));
+const operator = prompt("Masukkan operator (+, -, *, /):");
+const angka2 = Number(prompt("Masukkan bilangan kedua:"));
+
+tampil(angka1 + " " + operator + " " + angka2 + " = " + hitung(angka1, operator, angka2));
+</script>
+</body>
+</html>

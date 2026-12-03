@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Percabangan - Soal Menengah</title>
+</head>
+<body>
+<h2>Percabangan - Soal Menengah</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+// 1. Membandingkan X dan Y (dengan kalimat lengkap)
+function soal1() {
+    const x = parseInt(prompt("Masukkan nilai X:"));
+    const y = parseInt(prompt("Masukkan nilai Y:"));
+    if (x > y) {
+        alert("X lebih besar dari Y");
+    } else if (x < y) {
+        alert("X lebih kecil dari Y");
+    } else {
+        alert("X sama dengan Y");
+    }
+}
+
+// 2. Jenis akar persamaan kuadrat ax^2 + bx + c = 0 (lewat diskriminan)
+function soal2() {
+    const a = Number(prompt("Masukkan nilai a:"));
+    const b = Number(prompt("Masukkan nilai b:"));
+    const c = Number(prompt("Masukkan nilai c:"));
+    const D = b ** 2 - 4 * a * c;
+    if (D > 0) {
+        alert("D = " + D + " -> kedua akar real dan berbeda");
+    } else if (D === 0) {
+        alert("D = " + D + " -> kedua akar real dan sama");
+    } else {
+        alert("D = " + D + " -> kedua akar imajiner");
+    }
+}
+
+// 3. Nilai akhir: UTS 35%, UAS 45%, Tugas 20%
+function soal3() {
+    const uts = Number(prompt("Masukkan nilai UTS:"));
+    const uas = Number(prompt("Masukkan nilai UAS:"));
+    const tugas = Number(prompt("Masukkan nilai Tugas:"));
+    const na = uts * 0.35 + uas * 0.45 + tugas * 0.20;
+    let huruf;
+    if (na < 0 || na > 100 || isNaN(na)) {
+        alert("Nilai tidak valid!");
+        return;
+    } else if (na >= 80) {
+        huruf = "A";
+    } else if (na >= 70) {
+        huruf = "B";
+    } else if (na >= 50) {
+        huruf = "C";
+    } else if (na >= 40) {
+        huruf = "D";
+    } else {
+        huruf = "E";
+    }
+    alert("Nilai akhir: " + na.toFixed(2) + "\nNilai huruf: " + huruf);
+}
+
+// 4. Bilangan terbesar dari tiga bilangan
+function soal4() {
+    const x = Number(prompt("Masukkan bilangan pertama:"));
+    const y = Number(prompt("Masukkan bilangan kedua:"));
+    const z = Number(prompt("Masukkan bilangan ketiga:"));
+    let terbesar = x;
+    if (y > terbesar) {
+        terbesar = y;
+    }
+    if (z > terbesar) {
+        terbesar = z;
+    }
+    alert("Bilangan terbesar: " + terbesar);
+}
+
+// 5. Kuadran dari titik (x, y)
+function soal5() {
+    const x = Number(prompt("Masukkan nilai x:"));
+    const y = Number(prompt("Masukkan nilai y:"));
+    if (x > 0 && y > 0) {
+        alert("Kuadran I");
+    } else if (x < 0 && y > 0) {
+        alert("Kuadran II");
+    } else if (x < 0 && y < 0) {
+        alert("Kuadran III");
+    } else if (x > 0 && y < 0) {
+        alert("Kuadran IV");
+    } else {
+        alert("Titik berada pada sumbu (bukan di kuadran manapun)");
+    }
+}
+
+// 6. Sudah berapa hari berlalu sejak 1 Januari (tahun bukan kabisat)
+function soal6() {
+    const tanggal = parseInt(prompt("Masukkan tanggal:"));
+    const bulan = parseInt(prompt("Masukkan bulan (1-12):"));
+    if (bulan < 1 || bulan > 12 || tanggal < 1 || tanggal > 31) {
+        alert("Tanggal atau bulan tidak valid!");
+        return;
+    }
+    let total = tanggal;
+    if (bulan > 1)  { total += 31; }  // Januari
+    if (bulan > 2)  { total += 28; }  // Februari
+    if (bulan > 3)  { total += 31; }  // Maret
+    if (bulan > 4)  { total += 30; }  // April
+    if (bulan > 5)  { total += 31; }  // Mei
+    if (bulan > 6)  { total += 30; }  // Juni
+    if (bulan > 7)  { total += 31; }  // Juli
+    if (bulan > 8)  { total += 31; }  // Agustus
+    if (bulan > 9)  { total += 30; }  // September
+    if (bulan > 10) { total += 31; }  // Oktober
+    if (bulan > 11) { total += 30; }  // November
+    alert("Tanggal tersebut adalah hari ke-" + total + " dalam setahun");
+}
+
+let pilih = prompt("SOAL MENENGAH\nPilih nomor soal (1-6):");
+switch (pilih) {
+    case "1": soal1(); break;
+    case "2": soal2(); break;
+    case "3": soal3(); break;
+    case "4": soal4(); break;
+    case "5": soal5(); break;
+    case "6": soal6(); break;
+    default: alert("Nomor soal tidak tersedia!");
+}
+</script>
+</body>
+</html>

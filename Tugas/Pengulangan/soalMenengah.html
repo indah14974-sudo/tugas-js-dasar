@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengulangan - Soal Menengah</title>
+</head>
+<body>
+<h2>Pengulangan - Soal Menengah</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+// 1. Banyaknya bilangan genap dalam rentang
+function soal1() {
+    const awal = Number(prompt("Masukkan batas awal:"));
+    const akhir = Number(prompt("Masukkan batas akhir:"));
+    let i = awal;
+    let banyak = 0;
+    while (i <= akhir) {
+        if (i % 2 === 0) {
+            banyak++;
+        }
+        i++;
+    }
+    tampil("Banyak bilangan genap: " + banyak);
+}
+
+// 2. Jumlah semua bilangan ganjil dalam rentang
+function soal2() {
+    const awal = Number(prompt("Masukkan batas awal:"));
+    const akhir = Number(prompt("Masukkan batas akhir:"));
+    let i = awal;
+    let total = 0;
+    while (i <= akhir) {
+        if (i % 2 !== 0) {
+            total += i;
+        }
+        i++;
+    }
+    tampil("Jumlah bilangan ganjil: " + total);
+}
+
+// 3. Rata-rata bilangan dalam rentang
+function soal3() {
+    const awal = Number(prompt("Masukkan batas awal:"));
+    const akhir = Number(prompt("Masukkan batas akhir:"));
+    let i = awal;
+    let total = 0;
+    let banyak = 0;
+    while (i <= akhir) {
+        total += i;
+        banyak++;
+        i++;
+    }
+    if (banyak === 0) {
+        tampil("Rentang tidak valid (batas awal lebih besar dari batas akhir).");
+    } else {
+        tampil("Rata-rata: " + total / banyak);
+    }
+}
+
+// 4. Menu: luas segitiga / luas persegi panjang / keluar
+function soal4() {
+    let pilihan = 0;
+    while (pilihan !== 3) {
+        pilihan = Number(prompt(
+            "===== MENU UTAMA =====\n" +
+            "[1] Luas Segitiga\n" +
+            "[2] Luas Persegi Panjang\n" +
+            "[3] Keluar\n" +
+            "Masukkan pilihan:"));
+
+        if (pilihan === 1) {
+            const alas = Number(prompt("Masukkan alas:"));
+            const tinggi = Number(prompt("Masukkan tinggi:"));
+            tampil("Luas segitiga = " + 0.5 * alas * tinggi);
+        } else if (pilihan === 2) {
+            const panjang = Number(prompt("Masukkan panjang:"));
+            const lebar = Number(prompt("Masukkan lebar:"));
+            tampil("Luas persegi panjang = " + panjang * lebar);
+        } else if (pilihan === 3) {
+            tampil("Program selesai. Terima kasih!");
+        } else {
+            alert("Pilihan tidak valid!");
+        }
+    }
+}
+
+let pilih = prompt("SOAL MENENGAH\nPilih nomor soal (1-4):");
+switch (pilih) {
+    case "1": soal1(); break;
+    case "2": soal2(); break;
+    case "3": soal3(); break;
+    case "4": soal4(); break;
+    default: alert("Nomor soal tidak tersedia!");
+}
+</script>
+</body>
+</html>

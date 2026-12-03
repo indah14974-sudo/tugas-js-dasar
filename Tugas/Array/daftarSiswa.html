@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Array - Daftar Siswa</title>
+</head>
+<body>
+<h2>Array - Daftar Siswa</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+const siswa = ["Andi", "Budi", "Citra"];
+
+tampil("Daftar Siswa:");
+tampil("");
+for (let i = 0; i < siswa.length; i++) {
+    tampil((i + 1) + ". " + siswa[i]);
+}
+
+// Apakah JavaScript mendukung array asosiatif?
+// Tidak. Array di JavaScript hanya memakai indeks angka (0, 1, 2, ...).
+// Untuk pasangan key-value, JavaScript memakai object:
+const nilai = { Andi: 80, Budi: 75, Citra: 90 };
+tampil("");
+tampil("Contoh object (pengganti array asosiatif):");
+for (const nama in nilai) {
+    tampil(nama + " : " + nilai[nama]);
+}
+</script>
+</body>
+</html>

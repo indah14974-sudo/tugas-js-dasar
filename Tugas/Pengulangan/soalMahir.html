@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pengulangan - Soal Mahir</title>
+</head>
+<body>
+<h2>Pengulangan - Soal Mahir</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+// 1. Faktorial n
+function soal1() {
+    const n = Number(prompt("Masukkan angka:"));
+    let faktorial = 1;
+    let i = 1;
+    while (i <= n) {
+        faktorial *= i;
+        i++;
+    }
+    tampil(n + "! = " + faktorial);
+}
+
+// 2. Faktorial dengan uraian, contoh: 5!=5*4*3*2*1=120
+function soal2() {
+    const n = Number(prompt("Masukkan angka:"));
+    let faktorial = 1;
+    let uraian = "";
+    let i = n;
+    while (i >= 1) {
+        uraian += i;
+        if (i > 1) {
+            uraian += "*";
+        }
+        faktorial *= i;
+        i--;
+    }
+    tampil(n + "!=" + uraian + "=" + faktorial);
+}
+
+// 3. Deret Fibonacci sebanyak n suku
+function soal3() {
+    const n = Number(prompt("Masukkan jumlah suku Fibonacci:"));
+    let a = 0;
+    let b = 1;
+    let hasil = "";
+    for (let i = 1; i <= n; i++) {
+        hasil += a + " ";
+        const berikut = a + b;
+        a = b;
+        b = berikut;
+    }
+    tampil("Deret Fibonacci: " + hasil);
+}
+
+// 4. FPB dua bilangan
+function soal4() {
+    const a = Number(prompt("Masukkan bilangan pertama:"));
+    const b = Number(prompt("Masukkan bilangan kedua:"));
+    let fpb = 1;
+    let i = 1;
+    while (i <= a && i <= b) {
+        if (a % i === 0 && b % i === 0) {
+            fpb = i;
+        }
+        i++;
+    }
+    tampil("FPB dari " + a + " dan " + b + " adalah " + fpb);
+}
+
+// 5. Pemilihan ketua kelas (rekap hanya untuk panitia: admin / 12345)
+function soal5() {
+    let rumana = 0;
+    let muhidin = 0;
+    while (true) {
+        const pilihan = Number(prompt(
+            "===== KANDIDAT KETUA KELAS =====\n" +
+            "[1] Rumana\n" +
+            "[2] Muhidin\n" +
+            "[3] Cetak rekap (khusus panitia)\n" +
+            "Masukkan pilihan:"));
+
+        if (pilihan === 1) {
+            rumana++;
+            alert("Kamu memilih Rumana. Terima kasih!");
+        } else if (pilihan === 2) {
+            muhidin++;
+            alert("Kamu memilih Muhidin. Terima kasih!");
+        } else if (pilihan === 3) {
+            const username = prompt("Username:");
+            const password = prompt("Password:");
+            if (username === "admin" && password === "12345") {
+                tampil("===== REKAP HASIL PEMILIHAN =====");
+                tampil("Rumana : " + rumana + " suara");
+                tampil("Muhidin : " + muhidin + " suara");
+                tampil("Total suara : " + (rumana + muhidin));
+                break;
+            } else {
+                alert("Username atau password salah!");
+            }
+        } else {
+            alert("Pilihan tidak valid!");
+        }
+    }
+}
+
+// 6. Pola segitiga (n minimal 3), contoh n = 4:
+//    000*
+//    00***
+//    0*****
+//    *******
+function soal6() {
+    const n = Number(prompt("Masukkan nilai n (minimal 3):"));
+    if (n < 3) {
+        tampil("Nilai n harus minimal 3!");
+        return;
+    }
+    for (let i = 1; i <= n; i++) {
+        let baris = "";
+        for (let j = 1; j <= n - i; j++) {
+            baris += "0";
+        }
+        for (let k = 1; k <= 2 * i - 1; k++) {
+            baris += "*";
+        }
+        tampil(baris);
+    }
+}
+
+let pilih = prompt("SOAL MAHIR\nPilih nomor soal (1-6):");
+switch (pilih) {
+    case "1": soal1(); break;
+    case "2": soal2(); break;
+    case "3": soal3(); break;
+    case "4": soal4(); break;
+    case "5": soal5(); break;
+    case "6": soal6(); break;
+    default: alert("Nomor soal tidak tersedia!");
+}
+</script>
+</body>
+</html>

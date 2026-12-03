@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Percabangan - Soal Dasar</title>
+</head>
+<body>
+<h2>Percabangan - Soal Dasar</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+// 1. Ganjil atau genap
+function soal1() {
+    const n = parseInt(prompt("Masukkan sebuah bilangan:"));
+    if (n % 2 === 0) {
+        alert(n + " adalah bilangan genap");
+    } else {
+        alert(n + " adalah bilangan ganjil");
+    }
+}
+
+// 2. Positif atau negatif
+function soal2() {
+    const n = parseInt(prompt("Masukkan sebuah bilangan:"));
+    if (n > 0) {
+        alert("Positif");
+    } else if (n < 0) {
+        alert("Negatif");
+    } else {
+        alert("Nol (bukan positif dan bukan negatif)");
+    }
+}
+
+// 3. Membandingkan X dan Y
+function soal3() {
+    const x = parseInt(prompt("Masukkan nilai X:"));
+    const y = parseInt(prompt("Masukkan nilai Y:"));
+    if (x > y) {
+        alert("X > Y");
+    } else if (x < y) {
+        alert("X < Y");
+    } else {
+        alert("X = Y");
+    }
+}
+
+// 4. Apakah a kelipatan b
+function soal4() {
+    const a = parseInt(prompt("Masukkan nilai a:"));
+    const b = parseInt(prompt("Masukkan nilai b:"));
+    if (b === 0) {
+        alert("b tidak boleh 0!");
+    } else if (a % b === 0) {
+        alert(a + " adalah kelipatan " + b);
+    } else {
+        alert(a + " bukan kelipatan " + b);
+    }
+}
+
+// 5. Nomor hari menjadi nama hari (1 = Minggu ... 7 = Sabtu)
+function soal5() {
+    const no = parseInt(prompt("Masukkan nomor hari (1-7):"));
+    let hari;
+    switch (no) {
+        case 1: hari = "Minggu"; break;
+        case 2: hari = "Senin"; break;
+        case 3: hari = "Selasa"; break;
+        case 4: hari = "Rabu"; break;
+        case 5: hari = "Kamis"; break;
+        case 6: hari = "Jumat"; break;
+        case 7: hari = "Sabtu"; break;
+        default: hari = null;
+    }
+    alert(hari ? "Hari " + hari : "Nomor hari tidak ada!");
+}
+
+let pilih = prompt("SOAL DASAR\nPilih nomor soal (1-5):");
+switch (pilih) {
+    case "1": soal1(); break;
+    case "2": soal2(); break;
+    case "3": soal3(); break;
+    case "4": soal4(); break;
+    case "5": soal5(); break;
+    default: alert("Nomor soal tidak tersedia!");
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas: Menampilkan Nama</title>
+</head>
+<body>
+<h2>Tugas: Menampilkan Nama</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+let nama = prompt("Siapa namamu?");
+if (nama === null || nama.trim() === "") {
+    tampil("Nama belum diisi.");
+} else {
+    tampil(`Halo, ${nama}! Selamat belajar JavaScript.`);
+}
+</script>
+</body>
+</html>

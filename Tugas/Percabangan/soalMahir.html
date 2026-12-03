@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Percabangan - Soal Mahir</title>
+</head>
+<body>
+<h2>Percabangan - Soal Mahir</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+// 1. Lama bekerja (jam masuk dan keluar dalam format 1-12)
+function soal1() {
+    const masuk = parseInt(prompt("Masukkan jam masuk (1-12):"));
+    const keluar = parseInt(prompt("Masukkan jam keluar (1-12):"));
+    let lama;
+    if (keluar > masuk) {
+        lama = keluar - masuk;
+    } else {
+        lama = keluar - masuk + 12;
+    }
+    alert("Lama bekerja: " + lama + " jam");
+}
+
+// 2. Tarif parkir: 2 jam pertama Rp1.500, tiap jam berikutnya + Rp1.000 (jam 0-23)
+function soal2() {
+    const masuk = parseInt(prompt("Masukkan jam masuk (0-23):"));
+    const keluar = parseInt(prompt("Masukkan jam keluar (0-23):"));
+    let lama = keluar - masuk;
+    if (lama < 0) {
+        lama += 24;
+    }
+    let tarif = 1500;
+    if (lama > 2) {
+        tarif = 1500 + (lama - 2) * 1000;
+    }
+    alert("Lama parkir: " + lama + " jam\nTarif: Rp" + tarif);
+}
+
+// 3. Selisih dua waktu (jam & menit), boleh melewati tengah malam
+function soal3() {
+    const jamMulai = Number(prompt("Jam mulai:"));
+    const menitMulai = Number(prompt("Menit mulai:"));
+    const jamSelesai = Number(prompt("Jam selesai:"));
+    const menitSelesai = Number(prompt("Menit selesai:"));
+
+    const mulai = jamMulai * 60 + menitMulai;
+    let selesai = jamSelesai * 60 + menitSelesai;
+    if (selesai < mulai) {
+        selesai += 24 * 60;
+    }
+    const lama = selesai - mulai;
+    alert("Lama: " + Math.floor(lama / 60) + " jam " + (lama % 60) + " menit\n(" + lama + " menit)");
+}
+
+// 4. Menambah 1 menit pada waktu
+function soal4() {
+    let jam = Number(prompt("Masukkan jam (0-23):"));
+    let menit = Number(prompt("Masukkan menit (0-59):"));
+    menit += 1;
+    if (menit === 60) {
+        menit = 0;
+        jam += 1;
+    }
+    if (jam === 24) {
+        jam = 0;
+    }
+    alert("Satu menit kemudian: " + jam + ":" + (menit < 10 ? "0" + menit : menit));
+}
+
+// 5. Jumlah mobil (1 mobil muat 7 orang)
+function soal5() {
+    const peserta = Number(prompt("Masukkan jumlah peserta:"));
+    const mobil = Math.ceil(peserta / 7);
+    alert("Mobil yang diperlukan: " + mobil);
+}
+
+// 6. Nama hari setelah n hari (anggap hari ini SENIN)
+function soal6() {
+    const n = Number(prompt("Hari ini Senin. Berapa hari lagi?"));
+    const hari = ["SENIN", "SELASA", "RABU", "KAMIS", "JUMAT", "SABTU", "MINGGU"];
+    alert(n + " hari lagi adalah hari " + hari[n % 7]);
+}
+
+// 7. Bilangan 1-99 menjadi kata
+function soal7() {
+    const n = parseInt(prompt("Masukkan bilangan 1-99:"));
+    const satuan = ["", "SATU", "DUA", "TIGA", "EMPAT", "LIMA", "ENAM", "TUJUH", "DELAPAN", "SEMBILAN"];
+    let hasil;
+    if (n >= 1 && n <= 9) {
+        hasil = satuan[n];
+    } else if (n === 10) {
+        hasil = "SEPULUH";
+    } else if (n === 11) {
+        hasil = "SEBELAS";
+    } else if (n >= 12 && n <= 19) {
+        hasil = satuan[n % 10] + " BELAS";
+    } else if (n >= 20 && n <= 99) {
+        hasil = satuan[Math.floor(n / 10)] + " PULUH";
+        if (n % 10 > 0) {
+            hasil += " " + satuan[n % 10];
+        }
+    } else {
+        hasil = "Bilangan harus antara 1 sampai 99!";
+    }
+    alert(hasil);
+}
+
+let pilih = prompt("SOAL MAHIR\nPilih nomor soal (1-7):");
+switch (pilih) {
+    case "1": soal1(); break;
+    case "2": soal2(); break;
+    case "3": soal3(); break;
+    case "4": soal4(); break;
+    case "5": soal5(); break;
+    case "6": soal6(); break;
+    case "7": soal7(); break;
+    default: alert("Nomor soal tidak tersedia!");
+}
+</script>
+</body>
+</html>

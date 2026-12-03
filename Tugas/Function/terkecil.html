@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Function - Bilangan Terkecil</title>
+</head>
+<body>
+<h2>Function - Bilangan Terkecil</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+function terkecil(a, b) {
+    if (a < b) {
+        return a;
+    }
+    return b;
+}
+
+const x = Number(prompt("Masukkan bilangan pertama:"));
+const y = Number(prompt("Masukkan bilangan kedua:"));
+tampil("Bilangan terkecil: " + terkecil(x, y));
+</script>
+</body>
+</html>

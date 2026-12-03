@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Function - Aplikasi Menu</title>
+</head>
+<body>
+<h2>Function - Aplikasi Menu</h2>
+<p>Hasil juga bisa dilihat di Console (F12).</p>
+<script>
+function tampil(teks) {
+    console.log(teks);
+    document.write(teks + "<br>");
+}
+
+function luasSegitiga() {
+    const alas = Number(prompt("Masukkan alas segitiga:"));
+    const tinggi = Number(prompt("Masukkan tinggi segitiga:"));
+    alert("Luas segitiga = " + 0.5 * alas * tinggi);
+}
+
+function kelilingLingkaran() {
+    const r = Number(prompt("Masukkan jari-jari lingkaran:"));
+    alert("Keliling lingkaran = " + 2 * 3.14 * r);
+}
+
+function cekPrima(n) {
+    if (n <= 1) {
+        return false;
+    }
+    for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function bilanganPrima() {
+    const n = Number(prompt("Masukkan sebuah bilangan:"));
+    if (cekPrima(n)) {
+        alert(n + " adalah bilangan prima");
+    } else {
+        alert(n + " bukan bilangan prima");
+    }
+}
+
+function menu() {
+    let pilihan = "";
+    while (pilihan !== "4") {
+        pilihan = prompt(
+            "===== APLIKASI MENU =====\n" +
+            "1. Luas Segitiga\n" +
+            "2. Keliling Lingkaran\n" +
+            "3. Bilangan Prima\n" +
+            "4. Keluar\n" +
+            "Pilih menu (1-4):");
+
+        if (pilihan === "1") {
+            luasSegitiga();
+        } else if (pilihan === "2") {
+            kelilingLingkaran();
+        } else if (pilihan === "3") {
+            bilanganPrima();
+        } else if (pilihan !== "4") {
+            alert("Pilihan tidak tersedia!");
+        }
+    }
+    tampil("Program selesai.");
+}
+
+menu();
+</script>
+</body>
+</html>
